@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24323D">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>ہارڈ ویئر اسٹور</title>
+<style>
+:root{--steel:#24323D;--steel2:#3A4C5A;--bg:#EEF1F3;--card:#fff;--line:#D5DBE0;--yellow:#F2B705;--ink:#1B252C;--mute:#66757F;--ok:#1E8E5A;--low:#C77700;--out:#C23B2E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.9;display:flex;flex-direction:column}
+header{background:var(--steel);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:4px solid var(--yellow)}
+header h1{font-size:19px;margin:0;font-weight:700}
+.fbtn{background:var(--steel2);color:#fff;border:0;border-radius:8px;padding:2px 14px;font:inherit;font-size:15px}
+main{flex:1;overflow-y:auto;padding:12px 12px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--steel);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;color:#B8C4CC;font:inherit;font-size:13px;padding:6px 0 4px;border-top:3px solid transparent;line-height:1.5}
+nav button b{display:block;font-size:19px;font-weight:400}
+nav button.on{color:#fff;border-top-color:var(--yellow);background:var(--steel2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item{cursor:pointer}
+.item .nm{font-weight:700;font-size:17px}
+.mute{color:var(--mute);font-size:13px}
+.tag{display:inline-block;padding:0 10px;border-radius:20px;font-size:13px;color:#fff}
+.t-ok{background:var(--ok)}.t-low{background:var(--low)}.t-out{background:var(--out)}
+input,select,button.act{font:inherit}
+input,select{width:100%;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:16px}
+.search{margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--steel);color:#fff;border:0;border-radius:10px;padding:4px 16px;font:inherit;font-size:16px}
+.btn.y{background:var(--yellow);color:var(--ink);font-weight:700}
+.btn.r{background:var(--out)}
+.btn.g{background:#E3E8EB;color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fab{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--yellow);color:var(--ink);border:0;border-radius:28px;padding:4px 20px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:4}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sum div{background:var(--steel);color:#fff;border-radius:10px;padding:4px 12px}
+.sum small{display:block;color:#B8C4CC;font-size:12px;line-height:1.6}
+.sum strong{font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#E3E8EB;text-align:right;padding:4px 6px;font-weight:700;position:sticky;top:0}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.tw{background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.ov{position:fixed;inset:0;background:rgba(20,28,34,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.md{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.md h2{margin:0 0 4px;font-size:19px}
+.menu button{display:block;width:100%;text-align:right;background:#fff;border:0;border-bottom:1px solid var(--line);padding:6px 4px;font:inherit;font-size:17px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.bar{height:8px;border-radius:4px;background:#E3E8EB;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:2px 18px;border-radius:20px;z-index:50;font-size:14px}
+@media (prefers-reduced-motion:reduce){.md{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔩 ہارڈ ویئر اسٹور</h1>
+  <button class="fbtn" id="fileBtn">فائل ▾</button>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+const KEY='hw_store_v1';
+const TABS=[['items','🧰','آئٹمز'],['inv','📦','انوینٹری'],['sale','💰','سیل'],['buy','🚚','خریداری'],['dem','📈','ڈیمانڈ']];
+let tab='items',q='',S=load();
+
+/* ---------- ڈیٹا ---------- */
+function seed(){
+  const L=[
+   ['پائپ (GI 1 انچ)','پائپ','فٹ',180,230,120,40],
+   ['نٹ (M10)','نٹ بولٹ','عدد',6,10,500,150],
+   ['پینٹ (سفید 4 لیٹر)','پینٹ','ڈبہ',2600,3100,14,6],
+   ['بولٹ (M10 × 50)','نٹ بولٹ','عدد',9,15,400,120],
+   ['سکرو (2 انچ)','نٹ بولٹ','پیکٹ',90,140,60,20],
+   ['PVC کہنی (1 انچ)','پائپ','عدد',35,55,80,30],
+   ['سیمنٹ (50 کلو)','تعمیراتی','بوری',1350,1450,40,15],
+   ['تار (7/29)','بجلی','گز',45,65,300,100],
+   ['سوئچ (ایک وے)','بجلی','عدد',70,120,45,15],
+   ['ہتھوڑا (1 کلو)','اوزار','عدد',650,950,8,3],
+   ['پلاس','اوزار','عدد',400,600,10,4],
+   ['برش (3 انچ)','پینٹ','عدد',120,200,25,10],
+   ['ٹیپ (ٹیفلون)','پائپ','رول',15,30,100,30],
+   ['تالا (3 لیور)','تالے','عدد',550,850,12,5]
+  ];
+  return {items:L.map((r,i)=>({id:i+1,name:r[0],cat:r[1],unit:r[2],buy:r[3],sell:r[4],stock:r[5],min:r[6]})),tx:[],dem:[],nid:100};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)return s}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const item=id=>S.items.find(i=>i.id==id);
+const daysAgo=d=>(Date.now()-new Date(d).getTime())/864e5;
+function status(i){return i.stock<=0?['ختم','t-out']:i.stock<=i.min?['کم','t-low']:['موجود','t-ok']}
+function stat(id,days=30){
+  let sold=0,req=0;
+  S.tx.forEach(t=>{if(t.item==id&&t.type==='sale'&&daysAgo(t.date)<=days)sold+=t.qty});
+  S.dem.forEach(t=>{if(t.item==id&&daysAgo(t.date)<=days)req+=t.qty});
+  const total=sold+req,perDay=total/days,i=item(id);
+  const left=perDay>0?Math.floor(i.stock/perDay):null;
+  const need=Math.max(0,Math.ceil(total+i.min-i.stock));
+  return {sold,req,total,left,need};
+}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+
+/* ---------- مین اسکرین ---------- */
+function nav(){
+  $('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('');
+}
+function render(){
+  nav();
+  const m=$('#main');
+  if(tab==='items')m.innerHTML=vItems();
+  else if(tab==='inv')m.innerHTML=vInv();
+  else if(tab==='sale')m.innerHTML=vTx('sale');
+  else if(tab==='buy')m.innerHTML=vTx('purchase');
+  else m.innerHTML=vDem();
+}
+function vItems(){
+  const L=S.items.filter(i=>!q||(i.name+i.cat).includes(q));
+  let h=`<input class="search" id="q" placeholder="🔍 آئٹم تلاش کریں" value="${esc(q)}">`;
+  if(!L.length)h+='<div class="empty">کوئی آئٹم نہیں ملا۔ نیچے "نیا آئٹم" دبائیں۔</div>';
+  h+=L.map(i=>{const s=status(i);return `<div class="card item" data-item="${i.id}"><div class="row"><span class="nm">${esc(i.name)}</span><span class="tag ${s[1]}">${s[0]}</span></div><div class="row mute"><span>${esc(i.cat)} • ${num(i.stock)} ${esc(i.unit)}</span><span>${num(i.sell)} روپے</span></div></div>`}).join('');
+  return h+'<button class="fab" data-act="newItem">＋ نیا آئٹم</button>';
+}
+function vInv(){
+  let val=0,low=0,out=0;
+  S.items.forEach(i=>{val+=i.stock*i.buy;const s=status(i)[0];if(s==='کم')low++;if(s==='ختم')out++});
+  let h=`<div class="sum"><div><small>اسٹور کی کل مالیت</small><strong>${num(val)}</strong></div><div><small>کل آئٹمز</small><strong>${S.items.length}</strong></div><div><small>کم اسٹاک</small><strong>${low}</strong></div><div><small>ختم</small><strong>${out}</strong></div></div>`;
+  h+='<div class="tw"><table><tr><th>آئٹم</th><th>اسٹاک</th><th>کم از کم</th><th>مالیت</th><th>حالت</th></tr>';
+  h+=S.items.map(i=>{const s=status(i);return `<tr data-item="${i.id}"><td>${esc(i.name)}</td><td>${num(i.stock)} ${esc(i.unit)}</td><td>${num(i.min)}</td><td>${num(i.stock*i.buy)}</td><td><span class="tag ${s[1]}">${s[0]}</span></td></tr>`}).join('');
+  return h+'</table></div>';
+}
+function vTx(type){
+  const sale=type==='sale';
+  const L=S.tx.filter(t=>t.type===type).sort((a,b)=>b.id-a.id);
+  const td=L.filter(t=>t.date===today()).reduce((a,t)=>a+t.qty*t.price,0);
+  const all=L.reduce((a,t)=>a+t.qty*t.price,0);
+  let h=`<div class="sum"><div><small>آج کی ${sale?'سیل':'خریداری'}</small><strong>${num(td)}</strong></div><div><small>کل ${sale?'سیل':'خریداری'}</small><strong>${num(all)}</strong></div></div>`;
+  if(sale){const pr=L.reduce((a,t)=>a+t.qty*(t.price-(item(t.item)?item(t.item).buy:t.price)),0);h=h.replace('</div></div>','</div></div>')+''; h+=`<div class="card mute">اندازاً کل منافع: <b>${num(pr)}</b> روپے</div>`}
+  if(!L.length)h+=`<div class="empty">ابھی کوئی ${sale?'سیل':'خریداری'} درج نہیں۔</div>`;
+  h+=L.slice(0,200).map(t=>{const i=item(t.item);return `<div class="card"><div class="row"><b>${esc(i?i.name:'(حذف شدہ آئٹم)')}</b><button class="btn r" style="padding:0 10px;font-size:13px" data-del="${t.id}">حذف</button></div><div class="row mute"><span>${t.date} • ${num(t.qty)} × ${num(t.price)}</span><b style="color:var(--ink)">${num(t.qty*t.price)} روپے</b></div></div>`}).join('');
+  return h+`<button class="fab" data-act="${sale?'newSale':'newBuy'}">＋ ${sale?'نئی سیل':'نئی خریداری'}</button>`;
+}
+function vDem(){
+  const rows=S.items.map(i=>({i,s:stat(i.id)})).sort((a,b)=>b.s.need-a.s.need);
+  let h='<div class="card mute">پچھلے 30 دن: سیل + گاہکوں کی مانگ = کل ڈیمانڈ۔ "منگوانا" وہ مقدار ہے جو اسٹاک پورا رکھنے کے لیے درکار ہے۔</div>';
+  h+='<div class="tw"><table><tr><th>آئٹم</th><th>سیل</th><th>مانگ</th><th>اسٹاک</th><th>دن بچے</th><th>منگوانا</th></tr>';
+  h+=rows.map(r=>`<tr data-item="${r.i.id}"><td>${esc(r.i.name)}</td><td>${num(r.s.sold)}</td><td>${num(r.s.req)}</td><td>${num(r.i.stock)}</td><td>${r.s.left===null?'—':r.s.left}</td><td><b style="color:${r.s.need?'var(--out)':'var(--ok)'}">${num(r.s.need)}</b></td></tr>`).join('');
+  return h+'</table></div><button class="fab" data-act="newDem">＋ مانگ درج کریں</button>';
+}
+
+/* ---------- ونڈوز ---------- */
+function modal(html){
+  closeM();
+  const o=document.createElement('div');o.className='ov';o.id='ov';
+  o.innerHTML=`<div class="md">${html}</div>`;
+  o.addEventListener('click',e=>{if(e.target===o)closeM()});
+  document.body.appendChild(o);return o;
+}
+function closeM(){const o=$('#ov');if(o)o.remove()}
+function openItem(id){
+  const i=id?item(id):{name:'',cat:'',unit:'عدد',buy:'',sell:'',stock:0,min:0};
+  const s=id?stat(id):null,st=id?status(i):null;
+  let h=`<h2>${id?esc(i.name):'نیا آئٹم'} ${id?`<span class="tag ${st[1]}">${st[0]}</span>`:''}</h2>`;
+  if(id){
+    const pct=Math.min(100,i.min?Math.round(i.stock/(i.min*2)*100):100);
+    h+=`<div class="bar"><i style="width:${pct}%;background:var(--${st[1]==='t-ok'?'ok':st[1]==='t-low'?'low':'out'})"></i></div>
+    <div class="grid2 mute" style="margin-top:6px"><div>اسٹاک: <b>${num(i.stock)} ${esc(i.unit)}</b></div><div>30 دن سیل: <b>${num(s.sold)}</b></div><div>گاہکوں کی مانگ: <b>${num(s.req)}</b></div><div>منگوانا چاہیے: <b>${num(s.need)}</b></div></div>`;
+  }
+  h+=`<label>نام</label><input id="f_name" value="${esc(i.name)}">
+  <div class="grid2"><div><label>قسم</label><input id="f_cat" value="${esc(i.cat)}"></div><div><label>یونٹ (عدد، فٹ، بوری…)</label><input id="f_unit" value="${esc(i.unit)}"></div>
+  <div><label>خرید کی قیمت</label><input id="f_buy" type="number" inputmode="decimal" value="${i.buy}"></div><div><label>فروخت کی قیمت</label><input id="f_sell" type="number" inputmode="decimal" value="${i.sell}"></div>
+  <div><label>موجودہ اسٹاک</label><input id="f_stock" type="number" inputmode="decimal" value="${i.stock}"></div><div><label>کم از کم اسٹاک (الرٹ)</label><input id="f_min" type="number" inputmode="decimal" value="${i.min}"></div></div>
+  <div class="btns"><button class="btn y" id="saveItem">محفوظ کریں</button>`;
+  if(id)h+=`<button class="btn" data-quick="sale">سیل</button><button class="btn" data-quick="purchase">خریداری</button><button class="btn g" data-quick="dem">مانگ</button><button class="btn r" id="delItem">حذف</button>`;
+  h+='<button class="btn g" id="cancel">بند کریں</button></div>';
+  const o=modal(h);
+  o.querySelector('#cancel').onclick=closeM;
+  o.querySelector('#saveItem').onclick=()=>{
+    const v=k=>o.querySelector('#f_'+k).value;
+    const name=v('name').trim();if(!name){toast('نام لکھیں');return}
+    const d={name,cat:v('cat').trim()||'عام',unit:v('unit').trim()||'عدد',buy:+v('buy')||0,sell:+v('sell')||0,stock:+v('stock')||0,min:+v('min')||0};
+    if(id)Object.assign(i,d);else S.items.push({id:S.nid++,...d});
+    save();closeM();render();toast('محفوظ ہو گیا');
+  };
+  if(id){
+    o.querySelector('#delItem').onclick=()=>{if(confirm('یہ آئٹم حذف کریں؟')){S.items=S.items.filter(x=>x.id!=id);save();closeM();render()}};
+    o.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>openTx(b.dataset.quick,id));
+  }
+}
+function openTx(type,pre){
+  if(!S.items.length){toast('پہلے آئٹم بنائیں');return}
+  const T={sale:'نئی سیل',purchase:'نئی خریداری',dem:'گاہک کی مانگ'}[type];
+  const first=pre?item(pre):S.items[0];
+  let h=`<h2>${T}</h2><label>آئٹم</label><select id="t_item">${S.items.map(i=>`<option value="${i.id}" ${i.id==first.id?'selected':''}>${esc(i.name)} (اسٹاک ${num(i.stock)})</option>`).join('')}</select>
+  <div class="grid2"><div><label>مقدار</label><input id="t_qty" type="number" inputmode="decimal" value="1"></div>${type==='dem'?'':`<div><label>فی یونٹ قیمت</label><input id="t_price" type="number" inputmode="decimal"></div>`}</div>
+  <label>تاریخ</label><input id="t_date" type="date" value="${today()}">
+  ${type==='dem'?'':'<div class="mute" id="t_tot" style="margin-top:6px"></div>'}
+  <div class="btns"><button class="btn y" id="t_ok">درج کریں</button><button class="btn g" id="cancel">بند کریں</button></div>`;
+  const o=modal(h);
+  const sel=o.querySelector('#t_item'),qty=o.querySelector('#t_qty'),pr=o.querySelector('#t_price'),tot=o.querySelector('#t_tot');
+  const upd=()=>{if(tot)tot.innerHTML='کل رقم: <b>'+num((+qty.value||0)*(+pr.value||0))+'</b> روپے'};
+  const setP=()=>{if(pr){const i=item(sel.value);pr.value=type==='sale'?i.sell:i.buy;upd()}};
+  sel.onchange=setP;qty.oninput=upd;if(pr)pr.oninput=upd;setP();
+  o.querySelector('#cancel').onclick=closeM;
+  o.querySelector('#t_ok').onclick=()=>{
+    const i=item(sel.value),n=+qty.value,date=o.querySelector('#t_date').value||today();
+    if(!(n>0)){toast('مقدار درست لکھیں');return}
+    if(type==='dem'){S.dem.push({id:S.nid++,item:i.id,qty:n,date});}
+    else{
+      const p=+pr.value||0;
+      if(type==='sale'){
+        if(n>i.stock&&!confirm(`اسٹاک صرف ${num(i.stock)} ہے۔ پھر بھی سیل کریں؟`))return;
+        i.stock-=n;
+      }else{i.stock+=n;if(p>0)i.buy=p}
+      S.tx.push({id:S.nid++,type,item:i.id,qty:n,price:p,date});
+    }
+    save();closeM();render();toast('درج ہو گیا');
+  };
+}
+function delTx(id){
+  const t=S.tx.find(x=>x.id==id);if(!t||!confirm('یہ اندراج حذف کریں؟ اسٹاک واپس ٹھیک ہو جائے گا۔'))return;
+  const i=item(t.item);if(i)i.stock+=t.type==='sale'?t.qty:-t.qty;
+  S.tx=S.tx.filter(x=>x.id!=id);save();render();
+}
+
+/* ---------- فائل ---------- */
+function fileMenu(){
+  const o=modal(`<h2>فائل</h2><div class="menu">
+  <button data-f="open">📂 کھولیں (بیک اپ فائل)</button>
+  <button data-f="save">💾 محفوظ کریں (بیک اپ فائل ڈاؤنلوڈ)</button>
+  <button data-f="csv">📄 اسٹاک کی CSV فائل</button>
+  <button data-f="reset">🗑️ سارا ڈیٹا صاف کریں</button></div>
+  <div class="btns"><button class="btn g" id="cancel">بند کریں</button></div>`);
+  o.querySelector('#cancel').onclick=closeM;
+  o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;closeM();
+    if(f==='open')$('#fileIn').click();
+    else if(f==='save')dl('hardware-store-'+today()+'.json',JSON.stringify(S),'application/json');
+    else if(f==='csv'){
+      const r=[['آئٹم','قسم','یونٹ','خرید','فروخت','اسٹاک','کم از کم','حالت']].concat(S.items.map(i=>[i.name,i.cat,i.unit,i.buy,i.sell,i.stock,i.min,status(i)[0]]));
+      dl('stock-'+today()+'.csv','\ufeff'+r.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+    }else if(f==='reset'&&confirm('پورا ڈیٹا مٹ جائے گا۔ پہلے بیک اپ لے لیں۔ جاری رکھیں؟')){S=seed();save();render()}
+  });
+}
+function dl(name,text,mime){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('فائل محفوظ ہو گئی');
+}
+$('#fileIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.items)throw 0;d.tx=d.tx||[];d.dem=d.dem||[];d.nid=d.nid||1000;S=d;save();render();toast('فائل کھل گئی')}catch(x){alert('یہ درست بیک اپ فائل نہیں ہے')}};
+  r.readAsText(f);e.target.value='';
+};
+
+/* ---------- ایونٹس ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t&&t.closest('#nav')){tab=t.dataset.t;q='';render();return}
+  const it=e.target.closest('[data-item]');if(it&&!$('#ov')){openItem(+it.dataset.item);return}
+  const d=e.target.closest('[data-del]');if(d){delTx(+d.dataset.del);return}
+  const a=e.target.closest('[data-act]');
+  if(a){({newItem:()=>openItem(),newSale:()=>openTx('sale'),newBuy:()=>openTx('purchase'),newDem:()=>openTx('dem')})[a.dataset.act]()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+$('#fileBtn').onclick=fileMenu;
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
